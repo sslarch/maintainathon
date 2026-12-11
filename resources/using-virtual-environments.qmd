@@ -5,17 +5,78 @@ categories: [Technical]
 draft: true
 ---
 
-Opening paragraph that says what the topic is and why it matters when you maintain archaeological software.
+Developing a software is a messy process, especially in research when needs and goals change fast. When you are working with third-party libraries and packages, sometimes you need to install new dependencies that might break your current set-up: a package that you need for a new project might have dependencies that are incompatible with packages that you need for other projects. Package managers help maintaining all the dependencies, but in certain situations the incompatibilities are simply unavoidable. One way to work with different versions of the same package is to use virtual environments: a virtual environment is a "sandbox" in your machine that contain all the packages that you need to work in a project, and since different environments are basically copies of a whole set-up, you can switch between environments to use packages that would other wise be incompatibles. It also adds the benefit of being able to track which packages (and versions!) you used for developing your software, and thus propagate the information forward when you decide to [package your software](./package-your-software-r.qmd) for [sharing](./package-your-software-python.qmd).
 
-A second paragraph that tells the reader what to do first.
+Virtual environments are easy to set up and use. Let's see how they work for R and Python!
 
-<!-- When working with Python it is good practice to work in a virtual environment; this is a "sandbox" built in your computer in which you can install a version of Python which along with all the useful packages; the advantage of using a virtual environment is that you can use different versions of Python and of each package for  different projects. -->
+## Virtual environments for R
 
-## A heading for the main task
+In R, virtual environments are set up using [`renv`](https://rstudio.github.io/renv/articles/renv.html). To initiate and activate a virtual environment in RStudio, from the console run 
 
-1. First action.
-2. Second action.
+```r
+renv::init()
+```
+
+This will create a few files that the system uses to keep track of your project. From here, you work normally, knowing that every package you install will exist only in your environment and not affect the global settins of R. For example, you could install a package normally, or use `renv::install()` to install from Github: 
+
+```r
+install.packages("ggplot2")      # install from CRAN
+renv::install("tidyverse/dplyr") # install from GitHub
+```
+
+You can also save the state of your environment by running
+
+```r
+renv::snapshot()
+```
+
+This will save the environment in a lockfile `renv.lock`. To restore an environment previously saved, just run
+
+```r
+renv::restore()
+```
+
+from a working directory where the lockfile is present. That's it! You can now run your own virtual environments in R without fear of messing up dependencies!
+
+## Virtual environments for Python
+
+The main tool for creating virtual environments in Python is [`venv`](https://docs.python.org/3/library/venv.html); it comes pre-packaged with base Python, and it creates lightweight virtual environments. To create an environment, from your working directory run in the terminal
+
+```bash
+python -m venv .venv
+```
+
+This will create a hidden folder `.venv` into your local folder. Now, you need to **activate** the environment: to activate, you run
+
+```bash
+source .venv/bin/activate
+```
+
+From here, you can install the packages that you want in this environment, using the Python manager `pip` (which is automatically installed when running `venv`). All the other instances of a virtual environment will not be affected, nor will your base Python environment. For example, if you want to install numpy v2.4.5:
+
+```bash
+python -m pip install numpy==2.4.5
+```
+
+You can also "save" a version of your environment to be able to re-install somewhere else. You can save a file `requirements.txt` keeping track of the packages you are using in your virtual environment; if you were to share your software with someone, the requirements file will allow them to launch the same environment as yours by simply running
+
+```bash
+python -m pip install requirements.txt
+```
+
+After finishing your work, to deactivate the environment, simply close the terminal where you are working, or run
+
+```bash
+deactivate 
+```
+
+Finally, to remove an environment, it is enough to erase the folder `.venv` in the working directory. 
+
+This is just one way to deal with virtual environments! There are others: one that you will often see is `conda` or, increasingly, the CLI tool `mamba` (which is an improved version of `conda`). 
 
 ## Further reading
 
-- [Descriptive link text](https://example.org/permalink)
+- [Intro and documentation to `renv`](https://rstudio.github.io/renv/articles/renv.html)
+- [A quick cheatsheet for `venv`](https://python.land/virtual-environments/virtualenv)
+- [Documentation of `venv`](https://docs.python.org/3/library/venv.html)
+- [Documentation of `mamba`](https://mamba.readthedocs.io/en/latest/user_guide/mamba.html)
