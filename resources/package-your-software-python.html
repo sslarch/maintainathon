@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Set-up your project for distribution on PyPI (Python).">
+
+<title>Package your Software: Python – Digital Archaeology Maintainathon</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<link href="../images/sig_ssla_logo.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-519b1d9542df89fec5df42ce4fdbabc0.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-519b1d9542df89fec5df42ce4fdbabc0.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-519b1d9542df89fec5df42ce4fdbabc0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-10c87fb98dcb47903fc3b1eb9de91111.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-60857b4341ba243483c27692902f8dde.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-10c87fb98dcb47903fc3b1eb9de91111.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&amp;family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet" href="../styles/home.css">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Digital Archaeology Maintainathon</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../resources/"> 
+<span class="menu-text">Resources</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../reading/"> 
+<span class="menu-text">Reading list</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../2026-recap.html"> 
+<span class="menu-text">2026 Recap</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/sslarch/maintainathon" target="_blank"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://archaeo.social/@CAA_SSLA" target="_blank"> <i class="bi bi-mastodon" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#package-your-python-software-pypi" id="toc-package-your-python-software-pypi" class="nav-link active" data-scroll-target="#package-your-python-software-pypi">Package your Python software (PyPI)</a>
+  <ul class="collapse">
+  <li><a href="#what-is-a-python-package" id="toc-what-is-a-python-package" class="nav-link" data-scroll-target="#what-is-a-python-package">What is a Python package?</a></li>
+  <li><a href="#setting-up-a-python-package" id="toc-setting-up-a-python-package" class="nav-link" data-scroll-target="#setting-up-a-python-package">Setting up a Python package</a></li>
+  <li><a href="#metadata" id="toc-metadata" class="nav-link" data-scroll-target="#metadata">Metadata</a></li>
+  <li><a href="#publishing-on-pypi-using-hatch" id="toc-publishing-on-pypi-using-hatch" class="nav-link" data-scroll-target="#publishing-on-pypi-using-hatch">Publishing on PyPI (using Hatch)</a></li>
+  </ul></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further reading</a></li>
+  <li><a href="#package-your-r-software-cran" id="toc-package-your-r-software-cran" class="nav-link" data-scroll-target="#package-your-r-software-cran">Package your R software (CRAN)</a>
+  <ul class="collapse">
+  <li><a href="#packages-designed-to-help-you-package-your-package" id="toc-packages-designed-to-help-you-package-your-package" class="nav-link" data-scroll-target="#packages-designed-to-help-you-package-your-package">Packages designed to help you package your package</a></li>
+  <li><a href="#bring-your-files-and-folders-into-the-correct-directory-structure." id="toc-bring-your-files-and-folders-into-the-correct-directory-structure." class="nav-link" data-scroll-target="#bring-your-files-and-folders-into-the-correct-directory-structure.">Bring your files and folders into the correct directory structure.</a></li>
+  <li><a href="#set-up-tests-with-testthat" id="toc-set-up-tests-with-testthat" class="nav-link" data-scroll-target="#set-up-tests-with-testthat">Set up tests with testthat!</a></li>
+  <li><a href="#do-the-r-cmd-check" id="toc-do-the-r-cmd-check" class="nav-link" data-scroll-target="#do-the-r-cmd-check">Do the R-CMD-Check</a></li>
+  <li><a href="#clean-up-your-description-file" id="toc-clean-up-your-description-file" class="nav-link" data-scroll-target="#clean-up-your-description-file">Clean up your DESCRIPTION file!</a></li>
+  <li><a href="#document-all-your-functions-and-data" id="toc-document-all-your-functions-and-data" class="nav-link" data-scroll-target="#document-all-your-functions-and-data">Document all your functions and data!</a></li>
+  <li><a href="#last-but-absolutely-not-least" id="toc-last-but-absolutely-not-least" class="nav-link" data-scroll-target="#last-but-absolutely-not-least">Last but absolutely not least</a></li>
+  <li><a href="#done-all-of-that-already" id="toc-done-all-of-that-already" class="nav-link" data-scroll-target="#done-all-of-that-already">Done all of that already…?</a></li>
+  <li><a href="#further-reading-1" id="toc-further-reading-1" class="nav-link" data-scroll-target="#further-reading-1">Further reading</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Package your Software: Python</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Preserve and release</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Set-up your project for distribution on PyPI (Python).
+  </div>
+</div>
+
+
+<div class="quarto-title-meta column-page-left">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="package-your-python-software-pypi" class="level2">
+<h2 class="anchored" data-anchor-id="package-your-python-software-pypi">Package your Python software (PyPI)</h2>
+<p>While publishing a Python package on the Python Package Index is not in itself a difficult task, the process has many steps and it has been described in detail here. We will limit ourselves to describing the process in broad strokes, but see the great <a href="https://www.pyopensci.org/python-package-guide/tutorials/create-python-package.html">PyOpenSci tutorial</a> for a much more comprehensive guide. This is certainly not the only way to set up your project for publication, and more customizability can be obtained by reading more about project management software such as <a href="https://hatch.pypa.io/">Hatch</a>, which can interact with other tools mentioned in other pages of this website, such as <a href="https://sslarch.github.io/maintainathon/resources/write-comprehensive-documentation.html#comprehensive-documentation-in-python"><code>sphinx</code></a> or <a href="../resources/test-your-code.html"><code>pytest</code></a>.</p>
+<section id="what-is-a-python-package" class="level3">
+<h3 class="anchored" data-anchor-id="what-is-a-python-package">What is a Python package?</h3>
+<p>Python is a high-level general-purpose programming language that comes with a lot of utilities that allow you to write basic scripts. However, Python alone is quite barebones when it comes to the functions that it provides. In almost every case, when you want to develop software in Python, you need to use add-ons that complement the basic Python commands and functions. These add-ons are known as packages, and they can be added to your script from within your shell.</p>
+<p>At its core, a Python package is one or more scripts which contain methods, functions, classes, etc., that can be called at any time from a script that you are writing. In fact, importing a package in Python is a bit like copying and pasting the functions from other scripts into your own to be re-used.</p>
+<p>For example, if in your project you plan on producing graphical outputs, you can install the package <a href="https://matplotlib.org/"><code>matplotlib</code></a> from a specific online repository which is called <a href="https://pypi.org/">PyPI</a> (Python Package Index). Once installed, you can use <code>matplotlib</code> from inside your scripts by calling</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The first part of the command is the statement <code>import</code> which tells to the Python shell that now it needs to use the module <code>pyplot</code> from the package <code>matplotlib</code>. The second part, tells the shell that from now on, every time you call <code>plt</code>, it’s equivalent to calling a method from the <code>matplotlibt.pyplot</code> module.</p>
+<p>In addition to the scripts, a Python package will often come with some other components:</p>
+<ul>
+<li>the code (the methods that the users can import and re-use)</li>
+<li>documentation: from a <a href="../resources/write-a-better-readme.html">README</a> to <a href="./write-comprehensive-documentation.html">comprehensive code documentation</a></li>
+<li><a href="../resources/test-your-code.html">tests</a></li>
+<li><a href="../resources/add-a-license.html">a license</a></li>
+<li>additional infrastructural tools such as <a href="../resources/set-up-continuous-integration.html">continuous integration</a></li>
+</ul>
+</section>
+<section id="setting-up-a-python-package" class="level3">
+<h3 class="anchored" data-anchor-id="setting-up-a-python-package">Setting up a Python package</h3>
+<p>A Python package is generally set-up with a structure as follows (note that this is not the only possible structure – but it’s a common one):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">└──</span> .github/ <span class="co"># a hidden directory with templates for github and actions to run your tests</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> CHANGELOG.md</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> CODE_OF_CONDUCT.md</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> CONTRIBUTING.md</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> LICENSE</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> README.md</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> pyproject.toml</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="ex">└──</span> src/  <span class="co"># This is your package directory where your code lives</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="ex">└──</span> docs/ <span class="co"># this is where your documentation lives</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="ex">└──</span> tests/ <span class="co"># Your tests are here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You can set-up a similar structure for your projects by installing <a href="https://copier.readthedocs.io/en/stable/">Copier</a> and <a href="https://hatch.pypa.io/latest/">Hatch</a> and then starting your projects using the <a href="https://www.pyopensci.org/">PyOpenSci</a> template by running</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">copier</span> copy gh:pyopensci/pyos-package-template .</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>in your terminal and following the prompts. Then, you can fill the dedicated folders with your code, tests, and documentations. For a full lesson on how to set-up a package using this template, we refer you again to the tutorial by <a href="https://www.pyopensci.org/python-package-guide/tutorials/create-python-package.html">PyOpenSci</a>. Then, you can use Hatch to start a development environment, run tests of your package, and generate distribution files (see below).</p>
+</section>
+<section id="metadata" class="level3">
+<h3 class="anchored" data-anchor-id="metadata">Metadata</h3>
+<p>The file <code>pyproject.toml</code> contains the project metadata. This may include the package’s name, its authors, what version is currently developed, as well as information concerning the package’s license, URLs related to the project, and information about other resources that the package is dependent on. For example, if your package was developed with Python 3.9 and never tested for any later version, this is precious information for whoever happens to use your package. Additionally, you can add information about the status of tests, dependencies, and even the general field in which the package was developed.</p>
+</section>
+<section id="publishing-on-pypi-using-hatch" class="level3">
+<h3 class="anchored" data-anchor-id="publishing-on-pypi-using-hatch">Publishing on PyPI (using Hatch)</h3>
+<p>Once your library has been tested locally and you are ready to put it out in the open, you can publish it on PyPI, which is an open registry that distributes millions of packages. While this is not necessary (anyone can run your package by simply copying and pasting your code into their own folder, if they so wish), it is the best way to make your software available broadly. Additionally, it helps you maintain the code by following a stricter publication protocol.</p>
+<p>To get your package on PyPI, you need to create your <strong>distribution files</strong>: this is a set of instructions that enables PyPi to ship your software through the <code>pip</code> package manager, which is the interface through which developers may access registries such as PyPi. A tool like Hatch will generate these distribution files for you, by running <code>hatch build</code> in your shell (in the folder of your project). Once these files are generated, you have one additional option for testing: PyPI provides a <a href="https://test.pypi.org/">TestPyPI website</a>, which is in all things the same as PyPI, but where you can test the process for uploading your package. For example, you can publish your distribution files to TestPyPI, try to install them in a new project, and catch errors right away.</p>
+<p>Either way, the process to publish your data on PyPI or TestPyPI is straightforward once you have set-up your profiles and your API keys on the website, as described in the <a href="https://www.pyopensci.org/python-package-guide/tutorials/publish-pypi.html#step-3-setup-your-testpypi-account">PyOpenSci tutorial</a>. Once the system is set-up, it’s enough to run <code>hatch publish</code> (or <code>hatch publish -r test</code> if publishing on TestPyPI).</p>
+</section>
+</section>
+<section id="further-reading" class="level2">
+<h2 class="anchored" data-anchor-id="further-reading">Further reading</h2>
+<ul>
+<li><a href="https://www.pyopensci.org/python-package-guide/index.html">pyOpenSci Python Package Guide</a></li>
+<li><a href="https://docs.pypi.org/using-pypi/pypi-basics/">PyPI basics</a></li>
+<li><a href="https://hatch.pypa.io/latest/intro/">Introduction to Hatch</a></li>
+</ul>
+</section>
+<section id="package-your-r-software-cran" class="level1">
+<h1>Package your R software (CRAN)</h1>
+<p>Have you written some useful functions during one of your analyses? Do you think others might benefit from the fruits of your pai…labour? Do you love to stick to the rules? Well, then submitting a package to CRAN is just what you need for this maintainathon. <a href="https://cran.r-project.org/">CRAN</a> is the central package repository and distribution platform for R (and R packages). (We will not pretend that you package can get published within the timeframe of the maintainathon, as CRAN takes some time to review even the most perfect submissions - but what you can do is take the first steps to make that possible!)</p>
+<p>Usually, we would recommend that you read <a href="https://r-pkgs.org/"><strong>the</strong> book</a> about writing and publishing R packages, or CRANs own <a href="https://cran.r-project.org/doc/manuals/r-release/R-exts.html">“Writing R Extensions”</a> guide. But we also know that you don’t have time, and the maintainathon is all about achieving something in one week. Thus, we focus on the essentials and suggest some smaller tasks to tackle!</p>
+<section id="packages-designed-to-help-you-package-your-package" class="level3">
+<h3 class="anchored" data-anchor-id="packages-designed-to-help-you-package-your-package">Packages designed to help you package your package</h3>
+<p>There are some R-packages that you should be aware of, that help you immensely in publishing your own. Notably, those are available on CRAN:</p>
+<ul>
+<li><a href="https://cran.r-project.org/package=devtools">devtools</a> - essentials for developing packages.</li>
+<li><a href="https://cran.r-project.org/package=roxygen2">roxygen2</a> - Making it easy to have your (user facing) documentation we awesome.</li>
+<li><a href="https://cran.r-project.org/package=testthat">testthat</a> - essential for <a href="../resources/test-your-code.html">testing your package</a>.</li>
+</ul>
+<p>But, if you install</p>
+<ul>
+<li><a href="https://cran.r-project.org/package=usethis">usethis</a> - making structure and everything as easy as it can be.</li>
+</ul>
+<p>you should have all of those covered already!</p>
+<p>If you don’t have them already, this is obviously your first step in a glorious direction. Other than that, developing in RStudio makes the process a lot easier.</p>
+</section>
+<section id="bring-your-files-and-folders-into-the-correct-directory-structure." class="level3">
+<h3 class="anchored" data-anchor-id="bring-your-files-and-folders-into-the-correct-directory-structure.">Bring your files and folders into the correct directory structure.</h3>
+<p>The first thing to think about is names (and file names). <a href="https://r-pkgs.org/code.html#code-style">Code Style Guides</a> can give you a rough idea. But there are a few important rules for the structure of your package directory that you need to stick to. The most important one is:</p>
+<p><strong>All your functions are placed in <code>*.R</code> files in a directory called <code>R</code>.</strong> Stick to simple file names without spaces and special characters. One file should contain one function (or class), or a group of (very) related functions. (Many packages also use a <code>utility.R</code> or <code>helper.R</code> file for functions that will not be documented and are just used internally in the package.) Read <a href="https://r-pkgs.org/code.html#sec-code-organising">“Organise functions into files”</a> if you want to tackle that task. (It’s short!)</p>
+<p>And make it easy for yourself by doing this when you start on a new function:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>usethis<span class="sc">::</span><span class="fu">use_r</span>(<span class="st">"revolutionary_new_mean"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>It automatically adds an empty file in the correct place.</p>
+<p><a href="https://r-pkgs.org/data.html">Data</a> works a bit differently. It is recommended (for transparency), that you also incluse <a href="https://r-pkgs.org/data.html#sec-data-data-raw">‘raw’ formats</a>, e.g.&nbsp;the csv-file from the machine in your laboratory, or the export of your database. <strong>Your data belongs in <code>data</code> (and maybe <code>inst/extdata</code> for ‘raw’ data.)</strong></p>
+<p>Make it easy for yourself:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>usethis<span class="sc">::</span><span class="fu">use_data_raw</span>(<span class="st">"my_trowel_data"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Document how you import and process your data before publication, as well as the <a href="https://r-pkgs.org/data.html#sec-data-extdata">file</a>. You can produce the finished <code>*.rda</code> files, which is the data format used in packages, directly from an R object in your workspace:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>my_trowel_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">date =</span> <span class="fu">as.Date</span>(<span class="fu">c</span>(<span class="st">"2026-03-08"</span>, <span class="st">"2026-06-13"</span>, <span class="st">"2026-08-01"</span>, <span class="st">"2026-12-09"</span>)), </span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">sharpness =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">3</span>, <span class="dv">5</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>usethis<span class="sc">::</span><span class="fu">use_data</span>(my_trowel_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>But don’t forget to <a href="https://r-pkgs.org/data.html#sec-documenting-data">document your data</a>!</p>
+<p>A small thing to be aware of: CRAN expects most things to only contain ASCII characters. You can set up your package to work with <a href="https://r-pkgs.org/data.html#sec-data-non-ascii">UTF-8</a>, which can be important for data, but be aware of proper encoding (and also specifying that encoding), if you wish to submit. Check files in advance.</p>
+</section>
+<section id="set-up-tests-with-testthat" class="level3">
+<h3 class="anchored" data-anchor-id="set-up-tests-with-testthat">Set up tests with testthat!</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>usethis<span class="sc">::</span><span class="fu">use_testthat</span>()</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>usethis<span class="sc">::</span><span class="fu">use_test</span>(<span class="st">"revolutionary_new_mean"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Check out our <a href="../resources/test-your-code.html">resource page about writing tests</a>, and the chapter in <a href="https://r-pkgs.org/testing-basics.html">R Packages</a>. Your submission to CRAN will fail if your tests do not succeed on the CRAN server. If you test using data from your package, you need to make sure it is loaded correctly. If your tests need external resources, you cannot run them on CRAN. Be aware of <code>testthat::skip_on_cran()</code> for tests that would never succeed on CRAN.</p>
+<p>(That being said, it is still recommended you write your tests in a CRAN compatible way. You can research about ‘mocking’ API calls and responses for your test suite, and about how to add specific files for your tests, if you e.g.&nbsp;need to import a <code>csv</code> in the test suite. As all of this works fine on your personal computer, the first step is to <a href="../resources/set-up-continuous-integration.html">automate testing on someone elses computer</a>.)</p>
+</section>
+<section id="do-the-r-cmd-check" class="level3">
+<h3 class="anchored" data-anchor-id="do-the-r-cmd-check">Do the R-CMD-Check</h3>
+<p>You can run an ‘R-CMD-Check’, which checks if your package conforms to the guidelines. In RStudio, you would find under ‘Build’ &gt; ‘Check Package’. Or you can run:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>rcmdcheck<span class="sc">::</span><span class="fu">rcmdcheck</span>(<span class="at">args =</span> <span class="st">"--as-cran"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You can also check you package with the R projects <a href="https://win-builder.r-project.org/">win-builder</a>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">check_win_devel</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>And you can easily set up the R CMD Check as an automated action, e.g.&nbsp;on GitHub:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>usethis<span class="sc">::</span><span class="fu">use_github_action</span>() </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>See also: <a href="../resources/set-up-continuous-integration.html">Set up continuous integration</a></p>
+<p>Obviously, if you want to submit to CRAN, you need to fix all the issues the R CMD Check will tell you about.</p>
+</section>
+<section id="clean-up-your-description-file" class="level3">
+<h3 class="anchored" data-anchor-id="clean-up-your-description-file">Clean up your DESCRIPTION file!</h3>
+<p>This is a small but important task: Your package needs a <code>DESCRIPTION</code> file! CRAN has strict requirements on how it should be formatted. If you don’t have a file already, <code>usethis</code> will give you a good start.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>usethis<span class="sc">::</span><span class="fu">use_description</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Otherwise we recommend reading <a href="https://r-pkgs.org/description.html">DESCRIPTION from R Packages</a>. The essentials are also listed in the <a href="https://cran.r-project.org/web//packages//submission_checklist.html">CRAN Submission Checklist</a>.</p>
+</section>
+<section id="document-all-your-functions-and-data" class="level3">
+<h3 class="anchored" data-anchor-id="document-all-your-functions-and-data">Document all your functions and data!</h3>
+<p>Submitting you package to CRAN means that you want many other people to use it. Make it easy for them, by <code>devtools::document()</code>ing you package! All the ‘man pages’ are automatically documented from your inline documentation, if you use <code>roxygen2</code>. Check out <a href="https://r-pkgs.org/man.html">Function documentation from R Packages (2e)</a>, and our own resource page on <a href="../resources/write-comprehensive-documentation.html">comprehensive documentation</a>.</p>
+<p>Consider adding a <a href="https://r-pkgs.org/vignettes.html">Vignette</a> as a user guide on how to work with your package.</p>
+</section>
+<section id="last-but-absolutely-not-least" class="level3">
+<h3 class="anchored" data-anchor-id="last-but-absolutely-not-least">Last but absolutely not least</h3>
+<p>Go through the <a href="https://cran.r-project.org/web//packages//submission_checklist.html">CRAN Submission Checklist</a>, and see what we missed here.</p>
+</section>
+<section id="done-all-of-that-already" class="level3">
+<h3 class="anchored" data-anchor-id="done-all-of-that-already">Done all of that already…?</h3>
+<p>Check again.</p>
+<p>Because, we want to advise you of one important thing: <strong>There are humans involved in the process of accepting submissions to CRAN. They volunteer their time.</strong></p>
+<p>Please be respectful of that and make sure you check as much as is humanly or machinely possible on your own before submitting. Be diligent about sticking to their guidelines. And don’t waste their and your time on submitting something that fails any of the checks we advertised here. Putting your package on CRAN is also a commitment on your part for maintaining it in the future. Make sure your contact data is stable, and you are able to adapt it to newer versions of R if necessary.</p>
+<p>If this did not make you feel too scared, submit!</p>
+<p><code>devtools</code> can guide you through the submission process, and makes sure you did the basics correctly.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">submit_cran</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>But if you are very, very sure of yourself, there is also <a href="https://cran.r-project.org/submit.html">an online submission form</a>.</p>
+</section>
+<section id="further-reading-1" class="level2">
+<h2 class="anchored" data-anchor-id="further-reading-1">Further reading</h2>
+<ul>
+<li><a href="https://r-pkgs.org/">H. Wickham, J. Bryan, R Packages (2e)</a> (Also available on paper.)</li>
+<li><a href="https://cran.r-project.org/doc/manuals/r-release/R-exts.html">“Writing R Extensions” (CRAN, R Core Team)</a></li>
+<li><a href="https://github.com/benmarwick/rrtools">B. Marwick, rrtools: Tools for Writing Reproducible Research in R</a></li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/sslarch\.github\.io\/maintainathon\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p><a href="../contributing">Contribute</a> | <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a> | This page is built with ❤️ and <a href="https://quarto.org/">Quarto</a>, with theme from <a href="https://github.com/rstudio/vetiver.rstudio.com">vetiver</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
