@@ -332,9 +332,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#package-your-r-software-cran" id="toc-package-your-r-software-cran" class="nav-link active" data-scroll-target="#package-your-r-software-cran">Package your R software (CRAN)</a>
-  <ul class="collapse">
-  <li><a href="#packages-designed-to-help-you-package-your-package" id="toc-packages-designed-to-help-you-package-your-package" class="nav-link" data-scroll-target="#packages-designed-to-help-you-package-your-package">Packages designed to help you package your package</a></li>
+  <li><a href="#packages-designed-to-help-you-package-your-package" id="toc-packages-designed-to-help-you-package-your-package" class="nav-link active" data-scroll-target="#packages-designed-to-help-you-package-your-package">Packages designed to help you package your package</a></li>
   <li><a href="#bring-your-files-and-folders-into-the-correct-directory-structure." id="toc-bring-your-files-and-folders-into-the-correct-directory-structure." class="nav-link" data-scroll-target="#bring-your-files-and-folders-into-the-correct-directory-structure.">Bring your files and folders into the correct directory structure.</a></li>
   <li><a href="#set-up-tests-with-testthat" id="toc-set-up-tests-with-testthat" class="nav-link" data-scroll-target="#set-up-tests-with-testthat">Set up tests with testthat!</a></li>
   <li><a href="#do-the-r-cmd-check" id="toc-do-the-r-cmd-check" class="nav-link" data-scroll-target="#do-the-r-cmd-check">Do the R-CMD-Check</a></li>
@@ -342,7 +340,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#document-all-your-functions-and-data" id="toc-document-all-your-functions-and-data" class="nav-link" data-scroll-target="#document-all-your-functions-and-data">Document all your functions and data!</a></li>
   <li><a href="#last-but-absolutely-not-least" id="toc-last-but-absolutely-not-least" class="nav-link" data-scroll-target="#last-but-absolutely-not-least">Last but absolutely not least</a></li>
   <li><a href="#done-all-of-that-already" id="toc-done-all-of-that-already" class="nav-link" data-scroll-target="#done-all-of-that-already">Done all of that already…?</a></li>
-  </ul></li>
   <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further reading</a></li>
   </ul>
 </nav>
@@ -378,12 +375,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="package-your-r-software-cran" class="level2">
-<h2 class="anchored" data-anchor-id="package-your-r-software-cran">Package your R software (CRAN)</h2>
 <p>Have you written some useful functions during one of your analyses? Do you think others might benefit from the fruits of your pai…labour? Do you love to stick to the rules? Well, then submitting a package to CRAN is just what you need for this maintainathon. <a href="https://cran.r-project.org/">CRAN</a> is the central package repository and distribution platform for R (and R packages). (We will not pretend that you package can get published within the timeframe of the maintainathon, as CRAN takes some time to review even the most perfect submissions - but what you can do is take the first steps to make that possible!)</p>
 <p>Usually, we would recommend that you read <a href="https://r-pkgs.org/"><strong>the</strong> book</a> about writing and publishing R packages, CRAN’s own <a href="https://cran.r-project.org/doc/manuals/r-release/R-exts.html">“Writing R Extensions”</a> guide, or Lluís Revilla and Heather Turner’s <a href="https://cran.r-project.org/web/views/PackageDevelopment.html">excellent R task view</a>. But we also know that you don’t have time, and the maintainathon is all about achieving something in one week. Thus, we focus on the essentials and suggest some smaller tasks to tackle!</p>
-<section id="packages-designed-to-help-you-package-your-package" class="level3">
-<h3 class="anchored" data-anchor-id="packages-designed-to-help-you-package-your-package">Packages designed to help you package your package</h3>
+<section id="packages-designed-to-help-you-package-your-package" class="level2">
+<h2 class="anchored" data-anchor-id="packages-designed-to-help-you-package-your-package">Packages designed to help you package your package</h2>
 <p>There are some R-packages that you should be aware of, that help you immensely in publishing your own. Notably, those are available on CRAN:</p>
 <ul>
 <li><a href="https://cran.r-project.org/package=devtools">devtools</a> - essentials for developing packages.</li>
@@ -397,8 +392,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>you should have all of those covered already!</p>
 <p>If you don’t have them already, this is obviously your first step in a glorious direction. Other than that, developing in RStudio makes the process a lot easier.</p>
 </section>
-<section id="bring-your-files-and-folders-into-the-correct-directory-structure." class="level3">
-<h3 class="anchored" data-anchor-id="bring-your-files-and-folders-into-the-correct-directory-structure.">Bring your files and folders into the correct directory structure.</h3>
+<section id="bring-your-files-and-folders-into-the-correct-directory-structure." class="level2">
+<h2 class="anchored" data-anchor-id="bring-your-files-and-folders-into-the-correct-directory-structure.">Bring your files and folders into the correct directory structure.</h2>
 <p>The first thing to think about is names (and file names). <a href="https://r-pkgs.org/code.html#code-style">Code Style Guides</a> can give you a rough idea. But there are a few important rules for the structure of your package directory that you need to stick to. The most important one is:</p>
 <p><strong>All your functions are placed in <code>*.R</code> files in a directory called <code>R</code>.</strong> Stick to simple file names without spaces and special characters. One file should contain one function (or class), or a group of (very) related functions. (Many packages also use a <code>utility.R</code> or <code>helper.R</code> file for functions that will not be documented and are just used internally in the package.) Read <a href="https://r-pkgs.org/code.html#sec-code-organising">“Organise functions into files”</a> if you want to tackle that task. (It’s short!)</p>
 <p>And make it easy for yourself by doing this when you start on a new function:</p>
@@ -417,15 +412,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>But don’t forget to <a href="https://r-pkgs.org/data.html#sec-documenting-data">document your data</a>!</p>
 <p>A small thing to be aware of: CRAN expects most things to only contain ASCII characters. You can set up your package to work with <a href="https://r-pkgs.org/data.html#sec-data-non-ascii">UTF-8</a>, which can be important for data, but be aware of proper encoding (and also specifying that encoding), if you wish to submit. Check files in advance.</p>
 </section>
-<section id="set-up-tests-with-testthat" class="level3">
-<h3 class="anchored" data-anchor-id="set-up-tests-with-testthat">Set up tests with testthat!</h3>
+<section id="set-up-tests-with-testthat" class="level2">
+<h2 class="anchored" data-anchor-id="set-up-tests-with-testthat">Set up tests with testthat!</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>usethis<span class="sc">::</span><span class="fu">use_testthat</span>()</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>usethis<span class="sc">::</span><span class="fu">use_test</span>(<span class="st">"revolutionary_new_mean"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Check out our <a href="../resources/test-your-code.html">resource page about writing tests</a>, and the chapter in <a href="https://r-pkgs.org/testing-basics.html">R Packages</a>. Your submission to CRAN will fail if your tests do not succeed on the CRAN server. If you test using data from your package, you need to make sure it is loaded correctly. If your tests need external resources, you cannot run them on CRAN. Be aware of <code>testthat::skip_on_cran()</code> for tests that would never succeed on CRAN.</p>
 <p>(That being said, it is still recommended you write your tests in a CRAN compatible way. You can research about ‘mocking’ API calls and responses for your test suite, and about how to add specific files for your tests, if you e.g.&nbsp;need to import a <code>csv</code> in the test suite. As all of this works fine on your personal computer, the first step is to <a href="../resources/set-up-continuous-integration.html">automate testing on someone elses computer</a>.)</p>
 </section>
-<section id="do-the-r-cmd-check" class="level3">
-<h3 class="anchored" data-anchor-id="do-the-r-cmd-check">Do the R-CMD-Check</h3>
+<section id="do-the-r-cmd-check" class="level2">
+<h2 class="anchored" data-anchor-id="do-the-r-cmd-check">Do the R-CMD-Check</h2>
 <p>You can run an ‘R-CMD-Check’, which checks if your package conforms to the guidelines. In RStudio, you would find under ‘Build’ &gt; ‘Check Package’. Or you can run:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>rcmdcheck<span class="sc">::</span><span class="fu">rcmdcheck</span>(<span class="at">args =</span> <span class="st">"--as-cran"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>You can also check you package with the R projects <a href="https://win-builder.r-project.org/">win-builder</a>:</p>
@@ -435,23 +430,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>See also: <a href="../resources/set-up-continuous-integration.html">Set up continuous integration</a></p>
 <p>Obviously, if you want to submit to CRAN, you need to fix all the issues the R CMD Check will tell you about.</p>
 </section>
-<section id="clean-up-your-description-file" class="level3">
-<h3 class="anchored" data-anchor-id="clean-up-your-description-file">Clean up your DESCRIPTION file!</h3>
+<section id="clean-up-your-description-file" class="level2">
+<h2 class="anchored" data-anchor-id="clean-up-your-description-file">Clean up your DESCRIPTION file!</h2>
 <p>This is a small but important task: Your package needs a <code>DESCRIPTION</code> file! CRAN has strict requirements on how it should be formatted. If you don’t have a file already, <code>usethis</code> will give you a good start.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>usethis<span class="sc">::</span><span class="fu">use_description</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Otherwise we recommend reading <a href="https://r-pkgs.org/description.html">DESCRIPTION from R Packages</a>. The essentials are also listed in the <a href="https://cran.r-project.org/web//packages//submission_checklist.html">CRAN Submission Checklist</a>.</p>
 </section>
-<section id="document-all-your-functions-and-data" class="level3">
-<h3 class="anchored" data-anchor-id="document-all-your-functions-and-data">Document all your functions and data!</h3>
+<section id="document-all-your-functions-and-data" class="level2">
+<h2 class="anchored" data-anchor-id="document-all-your-functions-and-data">Document all your functions and data!</h2>
 <p>Submitting you package to CRAN means that you want many other people to use it. Make it easy for them, by <code>devtools::document()</code>ing you package! All the ‘man pages’ are automatically documented from your inline documentation, if you use <code>roxygen2</code>. Check out <a href="https://r-pkgs.org/man.html">Function documentation from R Packages (2e)</a>, and our own resource page on <a href="../resources/write-comprehensive-documentation.html">comprehensive documentation</a>.</p>
 <p>Consider adding a <a href="https://r-pkgs.org/vignettes.html">Vignette</a> as a user guide on how to work with your package.</p>
 </section>
-<section id="last-but-absolutely-not-least" class="level3">
-<h3 class="anchored" data-anchor-id="last-but-absolutely-not-least">Last but absolutely not least</h3>
+<section id="last-but-absolutely-not-least" class="level2">
+<h2 class="anchored" data-anchor-id="last-but-absolutely-not-least">Last but absolutely not least</h2>
 <p>Go through the <a href="https://cran.r-project.org/web//packages//submission_checklist.html">CRAN Submission Checklist</a>, and see what we missed here.</p>
 </section>
-<section id="done-all-of-that-already" class="level3">
-<h3 class="anchored" data-anchor-id="done-all-of-that-already">Done all of that already…?</h3>
+<section id="done-all-of-that-already" class="level2">
+<h2 class="anchored" data-anchor-id="done-all-of-that-already">Done all of that already…?</h2>
 <p>Check again.</p>
 <p>Because, we want to advise you of one important thing: <strong>There are humans involved in the process of accepting submissions to CRAN. They volunteer their time.</strong></p>
 <p>Please be respectful of that and make sure you check as much as is humanly or machinely possible on your own before submitting. Be diligent about sticking to their guidelines. And don’t waste their and your time on submitting something that fails any of the checks we advertised here. Putting your package on CRAN is also a commitment on your part for maintaining it in the future. Make sure your contact data is stable, and you are able to adapt it to newer versions of R if necessary.</p>
@@ -459,7 +454,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><code>devtools</code> can guide you through the submission process, and makes sure you did the basics correctly.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">submit_cran</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>But if you are very, very sure of yourself, there is also <a href="https://cran.r-project.org/submit.html">an online submission form</a>.</p>
-</section>
 </section>
 <section id="further-reading" class="level2">
 <h2 class="anchored" data-anchor-id="further-reading">Further reading</h2>
