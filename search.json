@@ -140,13 +140,6 @@
     "text": "Further reading\n\npyOpenSci Python Package Guide\nPyPI basics\nIntroduction to Hatch"
   },
   {
-    "objectID": "resources/package-your-software-python.html#further-reading-1",
-    "href": "resources/package-your-software-python.html#further-reading-1",
-    "title": "Package your Software: Python",
-    "section": "Further reading",
-    "text": "Further reading\n\nH. Wickham, J. Bryan, R Packages (2e) (Also available on paper.)\n“Writing R Extensions” (CRAN, R Core Team)\nB. Marwick, rrtools: Tools for Writing Reproducible Research in R"
-  },
-  {
     "objectID": "resources/add-a-license.html",
     "href": "resources/add-a-license.html",
     "title": "Add a license",
