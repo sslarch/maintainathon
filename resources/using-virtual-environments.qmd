@@ -17,12 +17,16 @@ In R, virtual environments are set up using [`renv`](https://rstudio.github.io/r
 renv::init()
 ```
 
-This will create a few files that the system uses to keep track of your project. From here, you work normally, knowing that every package you install will exist only in your environment and not affect the global settins of R. For example, you could install a package normally, or use `renv::install()` to install from Github: 
+This will create a few files that the system uses to keep track of your project, as well as a library directory for this specific project. From here, you work normally, knowing that every package you install will exist _only_ in your environment and not affect the global R library or settings.
+
+For example, you could install a package normally with `install.packages()`, or use `renv::install()` to install from Github: 
 
 ```r
 install.packages("ggplot2")      # install from CRAN
 renv::install("tidyverse/dplyr") # install from GitHub
 ```
+
+Every time you re-open your project, run `renv::activate()` to start working in this environment again (similarly, `renv::deactivate()` will switch back to the gloabl environment).
 
 You can also save the state of your environment by running
 
@@ -36,7 +40,9 @@ This will save the environment in a lockfile `renv.lock`. To restore an environm
 renv::restore()
 ```
 
-from a working directory where the lockfile is present. That's it! You can now run your own virtual environments in R without fear of messing up dependencies!
+from a working directory where the lockfile is present.
+
+That's it! You can now run your own virtual environments in R without fear of messing up dependencies!
 
 ## Virtual environments for Python
 
