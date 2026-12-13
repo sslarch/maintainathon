@@ -32,11 +32,12 @@ The first thing to think about is names (and file names). [Code Style Guides](ht
 Stick to simple file names without spaces and special characters. One file should contain one function (or class), or a group of (very) related functions. (Many packages also use a `utility.R` or `helper.R` file for functions that will not be documented and are just used internally in the package.)
 Read ["Organise functions into files"](https://r-pkgs.org/code.html#sec-code-organising) if you want to tackle that task. (It's short!)
 
-And make it easy for yourself by doing this when you start on a new function: 
+And make it easy for yourself when you start on a new function: 
 ```r
+# start from scratch by supplying a name for your function & file:
 usethis::use_r("revolutionary_new_mean")
 ```
-It automatically adds an empty file in the correct place. 
+`use_r()` automatically adds an empty file in the correct place. While you can add those files manually, `usethis` makes it easier for you to stick to the conventions and put everything where it belongs. 
 
 [Data](https://r-pkgs.org/data.html) works a bit differently. It is recommended (for transparency), that you also incluse ['raw' formats](https://r-pkgs.org/data.html#sec-data-data-raw), e.g. the csv-file from the machine in your laboratory, or the export of your database. **Your data belongs in `data` (and maybe `inst/extdata` for 'raw' data.)**
 
@@ -44,8 +45,9 @@ Make it easy for yourself:
 ```r 
 usethis::use_data_raw("my_trowel_data")
 ```
-Document how you import and process your data before publication, as well as the [file](https://r-pkgs.org/data.html#sec-data-extdata). 
-You can produce the finished `*.rda` files, which is the data format used in packages, directly from an R object in your workspace: 
+This will create a new file in the appropriate directory of your package, where you can load your 'raw' data from e.g. a *csv*-file and process it to be more R-friendly. You can set the appropriate column classes, and add attributes for sources and metadata. We recommend you read the [Raw data file](https://r-pkgs.org/data.html#sec-data-extdata)-section of "R-Packages (2e)" for this. 
+
+From here (or elsewhere), you can then can produce the finished `*.rda` files, which is the data format used in packages, directly from an R object in your workspace: 
 
 ```r 
 my_trowel_data <- data.frame(
@@ -62,10 +64,18 @@ CRAN expects most things to only contain ASCII characters. You can set up your p
 
 
 ## Set up tests with testthat!
-
+In the context of a package, `usethis` can make following file name and directory convention (as well as your workflow) much easier. Start by creating the testing directories: 
 ```r
 usethis::use_testthat()
+```
+If you want add a new test for a specific function you can run: 
+```r
 usethis::use_test("revolutionary_new_mean")
+```
+to create (or open) the appropriate file. Or --  if you have the file with your function or test definition open, respectively -- running the same lines without any parameters will immediately switch between the definition and test files: 
+```r
+usethis::use_test()
+usethis::use_r()
 ```
 
 Check out our [resource page about writing tests](/resources/test-your-code.qmd), and the chapter in [R Packages](https://r-pkgs.org/testing-basics.html).
