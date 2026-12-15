@@ -2,7 +2,7 @@
 title: "Using virtual environments"
 description: "How to set up and use virtual environments."
 categories: [Technical]
-draft: true
+draft: false
 ---
 
 Developing a software is a messy process, especially in research when needs and goals change fast. When you are working with third-party libraries and packages, sometimes you need to install new dependencies that might break your current set-up: a package that you need for a new project might have dependencies that are incompatible with packages that you need for other projects. Package managers help maintaining all the dependencies, but in certain situations the incompatibilities are simply unavoidable. One way to work with different versions of the same package is to use virtual environments: a virtual environment is a "sandbox" in your machine that contain all the packages that you need to work in a project, and since different environments are basically copies of a whole set-up, you can switch between environments to use packages that would other wise be incompatibles. It also adds the benefit of being able to track which packages (and versions!) you used for developing your software, and thus propagate the information forward when you decide to [package your software](./package-your-software-r.qmd) for [sharing](./package-your-software-python.qmd).
