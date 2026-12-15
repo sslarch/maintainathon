@@ -26,7 +26,7 @@ install.packages("ggplot2")      # install from CRAN
 renv::install("tidyverse/dplyr") # install from GitHub
 ```
 
-Every time you re-open your project, run `renv::activate()` to start working in this environment again (similarly, `renv::deactivate()` will switch back to the gloabl environment).
+Every time you re-open your project, it is good practice to call `renv::activate()` to start working with this environment again (similarly, `renv::deactivate()` will switch back to the gloabl environment). While `renv` should activate automatically in a working directory that includes `renv` files, the package manager can be a bit fickle and it does not always work in that respect - your mileage may vary.
 
 You can also save the state of your environment by running
 
@@ -34,7 +34,7 @@ You can also save the state of your environment by running
 renv::snapshot()
 ```
 
-This will save the environment in a lockfile `renv.lock`. To restore an environment previously saved, just run
+This will save the environment in a lockfile `renv.lock`. If you want to keep track of your project, you should run `renv::snapshot()` every time you install a new package. To restore an environment previously saved, for example when opening your R project on a new machine, just run
 
 ```r
 renv::restore()
